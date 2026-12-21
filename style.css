@@ -1,0 +1,62 @@
+/* Palette taken from the app, same values as Theme.swift.
+   --muted is site-only, checked against WCAG AA (4.5:1) on surface and raised:
+   light #575C70 = 5.98:1 / 6.51:1, dark #A4AAC0 = 8.17:1 / 7.26:1. */
+:root {
+  --paper: #F8F3E6;
+  --raised: #FFFDF7;
+  --ink: #1B2140;
+  --muted: #575C70;
+  --accent: #23439A;
+  --rule: #E2D9C3;
+  --serif: ui-serif, "New York", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0D1020;
+    --raised: #181C33;
+    --ink: #EDE6D3;
+    --muted: #A4AAC0;
+    --accent: #9DB8FF;
+    --rule: #2A2F4A;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0 1.25rem 5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 46rem; margin: 0 auto; }
+header { padding: 3.5rem 0 2rem; border-bottom: 1px solid var(--rule); margin-bottom: 2.5rem; }
+
+h1, h2, h3 { font-family: var(--serif); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .4rem; letter-spacing: -.02em; }
+h2 { font-size: 1.25rem; margin: 2.5rem 0 .75rem; letter-spacing: -.01em; }
+h3 { font-size: 1rem; margin: 1.75rem 0 .4rem; color: var(--accent); }
+p, li { color: var(--ink); }
+.lede { color: var(--muted); font-size: 1.08rem; margin: 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+ul { padding-left: 1.2rem; }
+li { margin: .35rem 0; }
+code {
+  font-family: var(--mono);
+  background: var(--raised); border: 1px solid var(--rule);
+  padding: .1em .4em; border-radius: 4px; font-size: .88em;
+}
+.card {
+  background: var(--raised); border: 1px solid var(--rule);
+  border-radius: 10px; padding: 1.1rem 1.35rem; margin: 1rem 0;
+}
+.card h3 { margin-top: 0; }
+.card p:last-child { margin-bottom: 0; }
+nav { margin-top: 1.25rem; font-size: .95rem; }
+nav a { margin-right: 1.25rem; }
+footer {
+  margin-top: 4rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem;
+}
